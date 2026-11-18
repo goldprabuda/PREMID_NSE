@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NSE Mid-Session Update — 18 Nov 2026</title>
+<style>
+  :root{
+    --bg:#0a0e14; --panel:#10151d; --panel2:#141b26; --border:#1f2a38;
+    --text:#e6edf5; --muted:#8a96a8; --green:#1fd67a; --red:#ff4d5e;
+    --amber:#ffb224; --blue:#3fa9f5; --mono: 'SF Mono', 'JetBrains Mono', Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--mono);line-height:1.4;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 16px 40px;}
+  .ticker{background:#000;border-bottom:1px solid var(--border);overflow:hidden;white-space:nowrap;padding:8px 0;font-size:13px;}
+  .ticker span{display:inline-block;padding:0 24px;color:var(--muted);}
+  .ticker b{color:var(--text);}
+  .up{color:var(--green);} .down{color:var(--red);} .flat{color:var(--amber);}
+  header{padding:22px 0 14px;border-bottom:1px solid var(--border);}
+  .badge{display:inline-block;background:var(--amber);color:#1a1300;font-weight:700;font-size:11px;letter-spacing:.08em;padding:3px 9px;border-radius:4px;margin-bottom:10px;}
+  h1{font-size:22px;margin:0 0 4px;letter-spacing:.01em;}
+  .sub{color:var(--muted);font-size:13px;}
+  .section{margin-top:26px;}
+  .sec-title{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);border-left:3px solid var(--blue);padding-left:10px;margin-bottom:12px;}
+  .delta-box{background:linear-gradient(135deg,#131b26,#0d1016);border:1px solid var(--border);border-radius:10px;padding:18px 20px;}
+  .delta-box p{margin:6px 0;font-size:14px;}
+  .scoreboard{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px;}
+  .card .name{font-size:12px;color:var(--muted);letter-spacing:.05em;}
+  .card .val{font-size:20px;font-weight:700;margin-top:4px;}
+  .card .chg{font-size:13px;margin-top:2px;}
+  .card .range{font-size:11px;color:var(--muted);margin-top:8px;border-top:1px solid var(--border);padding-top:6px;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .panel{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:16px;}
+  .panel h3{margin:0 0 10px;font-size:14px;color:var(--text);}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  th,td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--border);}
+  th{color:var(--muted);font-weight:500;text-transform:uppercase;font-size:10.5px;letter-spacing:.06em;}
+  .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:12px;margin-right:6px;margin-bottom:6px;}
+  .pill.ce{background:rgba(255,77,94,.15);color:var(--red);border:1px solid rgba(255,77,94,.3);}
+  .pill.pe{background:rgba(31,214,122,.15);color:var(--green);border:1px solid rgba(31,214,122,.3);}
+  .stat-row{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px solid var(--border);}
+  .stat-row:last-child{border-bottom:none;}
+  .flag{background:rgba(255,178,36,.1);border:1px solid rgba(255,178,36,.35);border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:8px;}
+  .flag b{color:var(--amber);}
+  .news-item{padding:10px 0;border-bottom:1px solid var(--border);font-size:13.5px;}
+  .news-item:last-child{border-bottom:none;}
+  .news-item .tag{font-size:10px;color:var(--blue);letter-spacing:.06em;text-transform:uppercase;margin-right:8px;}
+  .gap{color:var(--muted);font-style:italic;font-size:12.5px;}
+  .disclaimer{margin-top:30px;background:#1a0f10;border:1px solid #3a1f22;border-radius:10px;padding:14px 18px;font-size:12px;color:#d9a0a5;text-align:center;}
+  footer{margin-top:20px;color:var(--muted);font-size:11px;text-align:center;}
+  @media(max-width:760px){.scoreboard{grid-template-columns:repeat(2,1fr);}.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="ticker"><span>🔔 <b>MID-SESSION UPDATE</b> — 12:15 IST, 18 Nov 2026</span><span>NIFTY <b class="down">25,253.75 ▼0.53%</b></span><span>BANKNIFTY <b class="down">62,250.20 ▼0.04%</b></span><span>SENSEX <b class="down">82,132.93 ▼0.48%</b></span><span>VIX <b class="up">15.70 ▲1.16%</b></span><span>NIKKEI <b class="down">▼1.34%</b></span><span>KOSPI <b class="down">▼2.59%</b></span><span>HANG SENG <b class="down">▼1.03%</b></span></div>
+
+<div class="wrap">
+<header>
+  <span class="badge">DELTA UPDATE · NOT A REPEAT OF THE AM BRIEF</span>
+  <h1>NSE Mid-Session Update</h1>
+  <div class="sub">Wed, 18 Nov 2026 · 12:15 IST · ~15 min ahead of LSE/Xetra/Euronext open · Companion to this morning's Pre-Market Brief</div>
+</header>
+
+<div class="section">
+  <div class="sec-title">What Changed Since 08:15 IST</div>
+  <div class="delta-box">
+    <p><b>⚠️ AM brief not located in Drive</b> <span class="gap">(no file named premarket-brief-2026-11-18.html found) — this update runs on fresh levels only; scenario-trigger comparison against this morning's chop/upside/downside odds is not available.</span></p>
+    <p><b>Session shape so far:</b> Nifty opened at 25,323.15, pushed to a session high of <b>25,390.80</b> in early trade, then reversed hard to a low of <b>25,206.20</b> — a ~185-point round-trip — and now sits at <b>25,253.75</b>, down 133.65 pts (-0.53%) from Tuesday's close. The failed push to new highs followed by a give-back into the red reads as a <b>downside-leaning chop</b>: no clean trend yet, but sellers are winning the second half of the move.</p>
+    <p><b>Bank Nifty</b> is comparatively resilient — only -0.04% — having held well off its low (61,765.45) while Nifty broke down, suggesting the drag today is concentrated outside financials.</p>
+    <p><b>Options positioning:</b> Nifty PCR(OI) at 0.80 shows call writers still in control (resistance-heavy), while Bank Nifty's PCR(OI) of 1.30 shows the opposite — put writers dominant, a mildly bullish skew for financials. India VIX ticking up +1.16% to 15.70 is a modest "nerves creeping in" signal, not a fear spike.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-title">Scoreboard — Live</div>
+  <div class="scoreboard">
+    <div class="card">
+      <div class="name">NIFTY 50</div>
+      <div class="val">25,253.75</div>
+      <div class="chg down">▼133.65 (-0.53%)</div>
+      <div class="range">Range: 25,206.20 – 25,390.80 · Prev close 25,387.40</div>
+    </div>
+    <div class="card">
+      <div class="name">BANK NIFTY</div>
+      <div class="val">62,250.20</div>
+      <div class="chg down">▼23.05 (-0.04%)</div>
+      <div class="range">Range: 61,765.45 – 62,363.75 · Prev close 62,273.25</div>
+    </div>
+    <div class="card">
+      <div class="name">SENSEX</div>
+      <div class="val">82,132.93</div>
+      <div class="chg down">▼399.26 (-0.48%)</div>
+      <div class="range">Range: 81,979.64 – 82,578.87 · Prev close 82,532.19</div>
+    </div>
+    <div class="card">
+      <div class="name">INDIA VIX</div>
+      <div class="val">15.70</div>
+      <div class="chg up">▲0.18 (+1.16%)</div>
+      <div class="range">Range: 14.59 – 15.91 · Prev close 15.52</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-title">Global Cues — What's New</div>
+  <div class="grid2">
+    <div class="panel">
+      <h3>Asia-Pacific Closes</h3>
+      <div class="stat-row"><span>Nikkei 225</span><span class="down">58,860.43 ▼1.34%</span></div>
+      <div class="stat-row"><span>KOSPI</span><span class="down">4,968.48 ▼2.59%</span></div>
+      <div class="stat-row"><span>Hang Seng</span><span class="down">23,508.17 ▼1.03%</span></div>
+      <div class="stat-row"><span>Shanghai Composite</span><span class="down">3,584.58 ▼0.50%</span></div>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:10px;">KOSPI's close below 5,000 is its first since February. Driver: Nvidia topped earnings estimates but renewed US tightening of AI chip export curbs to China hit semiconductor-heavy Asian markets hardest (Kospi, Hang Seng tech names).</p>
+    </div>
+    <div class="panel">
+      <h3>Europe Pre-Open (futures)</h3>
+      <div class="stat-row"><span>DAX futures</span><span class="down">~26,073 ▼75 pts</span></div>
+      <div class="stat-row"><span>FTSE 100 futures</span><span class="down">10,679.80 ▼0.23%</span></div>
+      <div class="stat-row"><span>CAC 40 futures</span><span class="down">8,238.80 ▼0.32%</span></div>
+      <div class="stat-row"><span>Euro Stoxx 50 futures</span><span class="up">6,232.00 ▲0.10%</span></div>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:10px;">Mild soft-to-mixed open expected; FTSE pressured by weaker mining shares. <span class="gap">EUR/USD and DXY live levels were not available from feeds at update time — data gap, not a zero move.</span></p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-title">Refreshed Key Levels — Nearest Expiry 23 Nov 2026</div>
+  <div class="grid2">
+    <div class="panel">
+      <h3>NIFTY Options</h3>
+      <div class="stat-row"><span>Max Pain</span><span><b>25,200</b></span></div>
+      <div class="stat-row"><span>PCR (OI)</span><span><b>0.80</b> <span style="color:var(--muted);">(call-heavy)</span></span></div>
+      <div class="stat-row"><span>ATM Straddle (25,250)</span><span><b>₹341.40</b> (CE 176.25 + PE 165.15)</span></div>
+      <div style="margin-top:12px;">
+        <div class="pill ce">CE wall 26,000 · 16.8M OI</div>
+        <div class="pill ce">CE wall 25,500 · 12.6M OI</div>
+        <div class="pill ce">CE wall 25,300 · 10.5M OI</div>
+      </div>
+      <div style="margin-top:4px;">
+        <div class="pill pe">PE wall 25,000 · 12.4M OI</div>
+        <div class="pill pe">PE wall 24,000 · 10.3M OI</div>
+        <div class="pill pe">PE wall 23,000 · 8.3M OI</div>
+      </div>
+      <p class="gap" style="margin-top:10px;">No AM-brief OI snapshot available for comparison — fresh/unwound writing since morning cannot be flagged this run.</p>
+    </div>
+    <div class="panel">
+      <h3>BANK NIFTY Options</h3>
+      <div class="stat-row"><span>Max Pain</span><span><b>60,500</b></span></div>
+      <div class="stat-row"><span>PCR (OI)</span><span><b>1.30</b> <span style="color:var(--muted);">(put-heavy)</span></span></div>
+      <div class="stat-row"><span>ATM Straddle (62,200)</span><span><b>₹979.90</b> (CE 478.70 + PE 501.20)</span></div>
+      <div style="margin-top:12px;">
+        <div class="pill ce">CE wall 62,000 · 973K OI</div>
+        <div class="pill ce">CE wall 63,000 · 874K OI</div>
+        <div class="pill ce">CE wall 65,000 · 788K OI</div>
+      </div>
+      <div style="margin-top:4px;">
+        <div class="pill pe">PE wall 61,000 · 1.27M OI</div>
+        <div class="pill pe">PE wall 60,000 · 1.27M OI</div>
+        <div class="pill pe">PE wall 57,000 · 1.17M OI</div>
+      </div>
+      <p class="gap" style="margin-top:10px;">No AM-brief OI snapshot available for comparison this run.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-title">Sector &amp; Breadth Pulse</div>
+  <div class="grid2">
+    <div class="panel">
+      <h3>Sectoral Leaders / Laggards (mid-session)</h3>
+      <div class="stat-row"><span class="up">Outperforming</span><span>Nifty Pharma, Nifty Healthcare, Nifty Realty</span></div>
+      <div class="stat-row"><span class="down">Underperforming</span><span>Nifty Metal, Nifty IT, Nifty FMCG</span></div>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:10px;">Sensex was down ~338 pts (-0.41%) to 82,194 around 10:00 IST and has since extended losses to -399 pts. IT-sector weakness aligns with the Asia chip-export-curb overhang.</p>
+    </div>
+    <div class="panel">
+      <h3>Unusual Moves / Flags</h3>
+      <div class="flag"><b>Titan Company</b> down over 4% mid-session — largest single-stock drag reported; specific trigger not confirmed in available reporting.</div>
+      <div class="flag gap">Advance/decline ratio and a confirmed circuit-filter (upper/lower band) list for today's session were not available from live sources at update time — treat as a data gap, not "none triggered."</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-title">Market-Moving News Since 08:15 IST</div>
+  <div class="panel">
+    <div class="news-item"><span class="tag">Global / Tech</span>Nvidia topped earnings estimates, but a fresh round of US tightening on AI chip export restrictions to China overshadowed the beat — the headline driver behind today's broad semiconductor-linked selloff across Asia (Kospi hit hardest) and the soft tone feeding into Europe's open and NSE's IT pack.</div>
+    <div class="news-item"><span class="tag">India</span>Nifty/Sensex mid-session losses are broad-based with Metal, IT and FMCG leading declines while Pharma, Healthcare and Realty hold up — a defensive rotation pattern typical of a risk-off global tape.</div>
+    <div class="news-item"><span class="tag">Europe</span>FTSE 100 futures soft on weaker mining shares; broader European futures tone mildly negative to flat heading into the cash open.</div>
+    <div class="news-item gap"><span class="tag">Data gap</span>No confirmed fresh RBI/Fed/ECB/BoE commentary or Middle-East/oil geopolitical headline was found dated to today's session in available search results — this does not confirm absence of news, only that live coverage for 18 Nov 2026 was sparse in the feeds checked at update time.</div>
+  </div>
+</div>
+
+<div class="disclaimer">
+  ⚠️ <b>Analysis only</b> — levels, data, and scenarios. No trade recommendations, no position sizing, no entries or exits.
+</div>
+
+<footer>Sources: Dhan live market/option-chain data · web search (various outlets, some results stale/unconfirmed for today's exact date — flagged inline) · Generated 12:15 IST, 18 Nov 2026</footer>
+</div>
+</body>
+</html>
