@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NSE Mid-Session Update — 22 Dec 2026</title>
+<style>
+  :root{
+    --bg:#0a0e14; --panel:#101622; --panel2:#0d1320; --border:#1f2a3d;
+    --text:#e6edf5; --muted:#8694a8; --accent:#3ea6ff;
+    --green:#1fae6b; --green-bg:#0f2a1f; --green-brd:#1f5c3d;
+    --red:#ef4a5e; --red-bg:#2a1217; --red-brd:#5c1f28;
+    --amber:#f0a93c; --amber-bg:#2a2112; --amber-brd:#5c4a1f;
+    --ce:#ef4a5e; --pe:#1fae6b;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-variant-numeric: tabular-nums;
+    padding-bottom:40px;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px;}
+
+  .ticker-outer{background:#060a10;border-bottom:1px solid var(--border);overflow:hidden;white-space:nowrap;padding:8px 0;}
+  .ticker{display:inline-block;animation:scroll 32s linear infinite;font-size:13px;letter-spacing:.3px;}
+  .ticker span{margin-right:36px;color:var(--muted);}
+  .ticker b{color:var(--text);}
+  .up{color:var(--green);} .down{color:var(--red);}
+  @keyframes scroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+  header.hero{padding:22px 0 10px;}
+  .brand{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;}
+  .brand h1{font-size:22px;margin:0;letter-spacing:.5px;}
+  .brand .date{color:var(--muted);font-size:13px;}
+  .subtitle{color:var(--muted);font-size:13px;margin-top:4px;}
+
+  .disclaimer{
+    background:var(--amber-bg);border:1px solid var(--amber-brd);color:var(--amber);
+    font-size:12px;padding:8px 14px;border-radius:8px;margin:14px 0;text-align:center;
+    font-weight:600; letter-spacing:.2px;
+  }
+
+  .scoreboard{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0;}
+  .tile{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--border);border-radius:12px;padding:14px;}
+  .tile .name{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;}
+  .tile .val{font-size:24px;font-weight:700;margin-top:4px;}
+  .chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px;margin-top:6px;}
+  .chip.up{background:var(--green-bg);color:var(--green);border:1px solid var(--green-brd);}
+  .chip.down{background:var(--red-bg);color:var(--red);border:1px solid var(--red-brd);}
+  .chip.flat{background:#1a2230;color:var(--muted);border:1px solid var(--border);}
+  .tile .note{font-size:11px;color:var(--muted);margin-top:6px;}
+
+  h2.sec{font-size:14px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);
+    margin:28px 0 12px;border-left:3px solid var(--accent);padding-left:10px;}
+
+  .banner{background:var(--red-bg);border:1px solid var(--red-brd);border-radius:10px;padding:12px 16px;
+    display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;}
+  .banner.warn{background:var(--amber-bg);border-color:var(--amber-brd);}
+  .banner .tag{background:var(--red);color:#1a0509;font-weight:800;font-size:11px;padding:3px 8px;border-radius:5px;white-space:nowrap;}
+  .banner.warn .tag{background:var(--amber);color:#2a2112;}
+  .banner p{margin:0;font-size:13px;line-height:1.5;color:#f3cfd3;}
+  .banner.warn p{color:#f6e2bb;}
+
+  .cues{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .cue{border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.5;border:1px solid var(--border);}
+  .cue.green{background:var(--green-bg);border-color:var(--green-brd);color:#c9f0dc;}
+  .cue.red{background:var(--red-bg);border-color:var(--red-brd);color:#f6d3d8;}
+  .cue.amber{background:var(--amber-bg);border-color:var(--amber-brd);color:#f6e2bb;}
+  .cue .lbl{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:4px;opacity:.85;}
+
+  .ladders{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .ladder-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px;}
+  .ladder-card h3{margin:0 0 2px;font-size:15px;}
+  .ladder-card .sub{font-size:11.5px;color:var(--muted);margin-bottom:10px;}
+  .unavail{font-size:12px;color:var(--amber);background:#1a1420;border:1px dashed #4a3560;border-radius:8px;padding:10px;line-height:1.5;}
+
+  .scenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .scard{border-radius:12px;padding:16px;border:1px solid var(--border);background:var(--panel);}
+  .scard.chop{border-top:3px solid var(--amber);}
+  .scard.up{border-top:3px solid var(--green);}
+  .scard.down{border-top:3px solid var(--red);}
+  .scard .ptitle{font-size:14px;font-weight:700;margin:0 0 6px;}
+  .scard .status{font-size:12px;font-weight:800;letter-spacing:.3px;margin:4px 0;}
+  .scard.chop .status{color:var(--amber);} .scard.up .status{color:var(--green);} .scard.down .status{color:var(--red);}
+  .scard p{font-size:12px;color:var(--muted);line-height:1.5;margin:6px 0;}
+  .scard .trig{font-size:11.5px;background:#141b28;border-radius:6px;padding:6px 8px;margin-top:8px;color:var(--text);}
+
+  .news{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+  .nitem{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.55;color:var(--text);}
+  .nitem .lbl{display:block;font-size:10.5px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+
+  footer{margin-top:30px;text-align:center;color:var(--muted);font-size:11px;}
+
+  @media (max-width:800px){
+    .scoreboard{grid-template-columns:repeat(2,1fr);}
+    .cues{grid-template-columns:1fr;}
+    .ladders{grid-template-columns:1fr;}
+    .scenarios{grid-template-columns:1fr;}
+    .news{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="ticker-outer">
+  <div class="ticker">
+    <span>NIFTY 50 <b class="down">~25,460 ▼0.4% (open)</b></span>
+    <span>SENSEX <b class="down">~82,880 ▼0.5% (open)</b></span>
+    <span>BANK NIFTY <b class="down">~62,900 (prev close, -1.5%)</b></span>
+    <span>INDIA VIX <b class="up">~13.6 ▲1.5-1.9%</b></span>
+    <span>NIKKEI 225 <b class="down">▼0.5%</b></span>
+    <span>HANG SENG <b class="up">~flat ▲0.1%</b></span>
+    <span>KOSPI <b class="down">▼2.2-2.3%</b></span>
+    <span>DAX (prev close) <b class="up">25,787 ▲1.3%</b></span>
+    <span>CAC 40 (prev close) <b class="up">8,222 ▲0.8%</b></span>
+    <span>FTSE 100 (prev close) <b class="up">10,753 ▲0.6%</b></span>
+    <span>BRENT <b class="flat">~$90.7/bbl</b></span>
+    <span>WTI <b class="flat">~$81.7/bbl</b></span>
+    <!-- repeat for seamless loop -->
+    <span>NIFTY 50 <b class="down">~25,460 ▼0.4% (open)</b></span>
+    <span>SENSEX <b class="down">~82,880 ▼0.5% (open)</b></span>
+    <span>BANK NIFTY <b class="down">~62,900 (prev close, -1.5%)</b></span>
+    <span>INDIA VIX <b class="up">~13.6 ▲1.5-1.9%</b></span>
+    <span>NIKKEI 225 <b class="down">▼0.5%</b></span>
+    <span>HANG SENG <b class="up">~flat ▲0.1%</b></span>
+    <span>KOSPI <b class="down">▼2.2-2.3%</b></span>
+    <span>DAX (prev close) <b class="up">25,787 ▲1.3%</b></span>
+    <span>CAC 40 (prev close) <b class="up">8,222 ▲0.8%</b></span>
+    <span>FTSE 100 (prev close) <b class="up">10,753 ▲0.6%</b></span>
+    <span>BRENT <b class="flat">~$90.7/bbl</b></span>
+    <span>WTI <b class="flat">~$81.7/bbl</b></span>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="brand">
+      <h1>⚡ NSE Mid-Session Update</h1>
+      <div class="date">Tuesday, 22 December 2026 · ~12:15 IST · ahead of European open</div>
+    </div>
+    <div class="subtitle">Companion to this morning's 08:15 IST Pre-Market Brief — this is a DELTA, not a repeat. Second half of session: 12:15–15:30 IST.</div>
+  </header>
+
+  <div class="disclaimer">⚠ Analysis only — no trade recommendations, no position sizing, no entries or exits</div>
+
+  <div class="banner warn">
+    <span class="tag">DATA GAP</span>
+    <p><b>Two feeds were unavailable this run.</b> (1) No <code>premarket-brief-2026-12-22.html</code> was found in Drive — today's 08:15 IST brief could not be located, so there is no AM scenario map, max pain, or OI baseline to diff against; this update uses fresh levels only. (2) The Dhan connector is not authorized in this session (sign-in needed via claude.ai connector settings) — live OHLC, option chains, max pain, PCR, OI walls, ATM straddle and intraday session high/low could <b>not</b> be pulled or recomputed. Index levels below are sourced from public web reports (opening-session and latest-available prints) and may lag true live quotes. Re-authorize Dhan for full option-chain analytics on the next run.</p>
+  </div>
+
+  <!-- SCOREBOARD -->
+  <div class="scoreboard">
+    <div class="tile">
+      <div class="name">Nifty 50</div>
+      <div class="val">~25,466</div>
+      <span class="chip down">▼ 0.38% at open</span>
+      <div class="note">Opened below prev close (25,562.55); profit-booking + crude spike cited</div>
+    </div>
+    <div class="tile">
+      <div class="name">Sensex</div>
+      <div class="val">~82,883</div>
+      <span class="chip down">▼ 0.47% at open</span>
+      <div class="note">Reported down ~544 pts intraday on profit-booking/crude</div>
+    </div>
+    <div class="tile">
+      <div class="name">Bank Nifty</div>
+      <div class="val">~62,900</div>
+      <span class="chip down">▼ 1.5% (prev close basis)</span>
+      <div class="note">No confirmed intraday print today — Dhan unavailable</div>
+    </div>
+    <div class="tile">
+      <div class="name">India VIX</div>
+      <div class="val">~13.6</div>
+      <span class="chip up">▲ 1.5-1.9% (prev close)</span>
+      <div class="note">Mildly elevated vs recent lows; no live intraday read</div>
+    </div>
+  </div>
+
+  <h2 class="sec">What Changed Since 08:15 IST</h2>
+  <div class="cues">
+    <div class="cue red">
+      <span class="lbl">Scenario status</span>
+      No AM scenario map available today (brief not found). Directionally, the session opened and has stayed <b>weak</b> — Nifty/Sensex down since open on profit-booking and a crude oil price spike, consistent with a "downside" bias rather than "upside." Treat as indicative only, not a scored probability.
+    </div>
+    <div class="cue amber">
+      <span class="lbl">OI / max pain shift</span>
+      <b>Not computable this run</b> — requires Dhan option-chain data, which is unauthorized in this session. No fresh/unwind comparison possible.
+    </div>
+    <div class="cue amber">
+      <span class="lbl">Session range so far</span>
+      <b>Not available</b> — live high/low tracking requires the Dhan OHLC feed. Open-session levels only (see scoreboard); no confirmed mid-session print.
+    </div>
+  </div>
+
+  <h2 class="sec">Asia Close / Europe Pre-Open Cues</h2>
+  <div class="cues">
+    <div class="cue red">
+      <span class="lbl">Asia-Pacific</span>
+      <b>Kospi ▼~2.2-2.3%</b> — hit hardest after a US House vote on tighter China chip-export controls weighed on Korean chipmakers. <b>Nikkei 225 ▼~0.5%</b>, broadly soft. <b>Hang Seng</b> roughly flat (~+0.1%). Shanghai Composite close not confirmed this run.
+    </div>
+    <div class="cue green">
+      <span class="lbl">Europe (last confirmed close, 21 Dec)</span>
+      European benchmarks rallied into Christmas week: <b>DAX +1.26% to 25,787</b>, <b>CAC 40 +0.82% to 8,222</b>, <b>FTSE 100 +0.64% to 10,753</b>. No confirmed pre-open futures print for today found — holiday-week liquidity is thinning, raising the odds of exaggerated intraday swings on either side of the European open.
+    </div>
+    <div class="cue amber">
+      <span class="lbl">Crude / FX</span>
+      Brent ~$90.7/bbl, WTI ~$81.7/bbl — holding up on Strait of Hormuz shipping-attack risk even as Saudi crude exports hit multi-month highs. Elevated crude is being cited directly as a drag on Indian equities this morning. EUR/USD and DXY levels not confirmed this run.
+    </div>
+  </div>
+
+  <h2 class="sec">Refreshed Key Levels (Remainder of Session)</h2>
+  <div class="ladders">
+    <div class="ladder-card">
+      <h3>NIFTY 50 · Option Chain</h3>
+      <div class="sub">Spot ~25,466 (session-open basis)</div>
+      <div class="unavail">Max pain, PCR(OI), CE/PE OI walls and ATM straddle could not be refreshed — Dhan connector unauthorized this run. No fresh/unwind comparison vs. this morning possible. Re-run once Dhan is signed in.</div>
+    </div>
+    <div class="ladder-card">
+      <h3>BANK NIFTY · Option Chain</h3>
+      <div class="sub">Spot ~62,900 (prev-close basis, no confirmed intraday print)</div>
+      <div class="unavail">Same gap as Nifty — option-chain analytics unavailable without Dhan authorization. Last confirmed level is Monday's (21 Dec) close, down ~1.5-1.6%.</div>
+    </div>
+  </div>
+
+  <h2 class="sec">Scenario Map — Status Check</h2>
+  <div class="scenarios">
+    <div class="scard chop">
+      <div class="ptitle">🟡 Chop / Range</div>
+      <div class="status">UNSCORED — no AM baseline</div>
+      <p>Cannot be scored against this morning's probabilities since no AM brief was found for today.</p>
+      <div class="trig">Trigger level: n/a this run</div>
+    </div>
+    <div class="scard up">
+      <div class="ptitle">🟢 Upside</div>
+      <div class="status">NOT IN PLAY (so far)</div>
+      <p>Session has opened and stayed weak on profit-booking + crude; no evidence of an upside break so far today.</p>
+      <div class="trig">Trigger level: n/a this run</div>
+    </div>
+    <div class="scard down">
+      <div class="ptitle">🔴 Downside</div>
+      <div class="status">DIRECTIONALLY CONSISTENT</div>
+      <p>Nifty/Sensex down since open on profit-booking and a crude oil price spike — directionally matches a "downside" tape, though no scored trigger level exists without an AM brief.</p>
+      <div class="trig">Trigger level: n/a this run</div>
+    </div>
+  </div>
+
+  <h2 class="sec">Sector &amp; Breadth Pulse</h2>
+  <div class="news">
+    <div class="nitem">
+      <span class="lbl">Breadth</span>
+      Advance/decline ratio for today's session could not be confirmed from available sources. Last confirmed sectoral snapshot (17 Dec): Pharma and PSU Bank led gains (~+1.1-1.2%), IT (-1.5%), Auto (-0.7%) and Metal (-0.6%) lagged. Treat as stale context, not today's read.
+    </div>
+    <div class="nitem">
+      <span class="lbl">Circuit filters / unusual volume</span>
+      No confirmed list of today's upper/lower-circuit or unusual-volume names found. Last confirmed circuit-filter snapshot was from 25 Nov (64 upper / 184 lower) — too stale to use for today.
+    </div>
+  </div>
+
+  <h2 class="sec">Market-Moving News</h2>
+  <div class="news">
+    <div class="nitem">
+      <span class="lbl">Geopolitics / Oil</span>
+      Renewed shipping attacks in the Strait of Hormuz are keeping crude elevated (Brent ~$90.7, WTI ~$81.7), even as a surge in Saudi crude exports (highest since February) caps further upside. Reports also flag US Strategic Petroleum Reserve stocks at their lowest since 1982 records began. Elevated crude is being cited as a direct drag on Indian equities today.
+    </div>
+    <div class="nitem">
+      <span class="lbl">Chip export controls</span>
+      A US House vote on tighter export controls on China-bound chips hit Korean chipmakers hard, driving the Kospi down ~2.2-2.3% — the standout Asia move overnight/this morning. Read-through for Indian IT/semiconductor-linked names not yet confirmed.
+    </div>
+    <div class="nitem">
+      <span class="lbl">Central banks</span>
+      No confirmed RBI/Fed/ECB/BoE announcement dated today was found. Background: Fed has been signalling a cautious, limited rate-cut path into next year; ECB/BoE moves earlier in December are already priced in. Nothing new since 08:15 IST identified.
+    </div>
+    <div class="nitem">
+      <span class="lbl">Stock-specific</span>
+      Lupin, BEML and HCLTech were flagged as in-focus names at today's open per market commentary; specific drivers not independently confirmed this run.
+    </div>
+  </div>
+
+  <footer>
+    Data: public web sources (search), as of ~12:15-12:45 IST, 22 Dec 2026. Dhan live OHLC/option-chain feed was <b>unavailable</b> this run (connector not authorized) — re-authorize via claude.ai connector settings for full OI/max-pain/straddle analytics. No AM Pre-Market Brief was located in Drive for today, so there is no scored scenario baseline to diff against.<br>
+    ⚠ Analysis only — no trade recommendations, no position sizing, no entries or exits.
+  </footer>
+</div>
+
+</body>
+</html>
